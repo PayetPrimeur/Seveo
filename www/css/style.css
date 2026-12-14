@@ -375,7 +375,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .panel-lead{color:#c9d5e6;font-size:.96rem;max-width:44ch}
 .panel-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:4px}
 .panel-link{font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;color:color-mix(in srgb,var(--hue) 55%,#fff);display:inline-flex;align-items:center;gap:9px}
-.panel-link::before{content:"";position:absolute;inset:0;z-index:2}
+.panel .panel-link::before{content:"";position:absolute;inset:0;z-index:2}
 .panel-link::after{content:"";width:22px;height:1px;background:currentColor;transition:width .35s}
 .panel:hover .panel-link::after,.panel:focus-within .panel-link::after{width:40px}
 .panel:focus-within{outline:2px solid var(--brass);outline-offset:3px}
