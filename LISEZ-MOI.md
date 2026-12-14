@@ -203,3 +203,5 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 - Boutons : seul le texte se change, jamais la destination. Un même libellé sert partout (par exemple « Nous contacter » change dans toutes les bannières). Les boutons d'envoi des formulaires, le menu, le pied de page et les mentions légales ne sont pas modifiables.
 - Les produits, le logo, la vidéo d'accueil, les coordonnées et les réseaux restent dans leurs pages d'administration (« Produits », « Logo et vidéo », etc.).
 - Technique : le mode édition est le site avec `?edit=1`, réservé à un administrateur connecté. Le fichier `www/js/editor.js` gère les clics, `app/admin/edit_save.php` enregistre (vérifications de session, de longueur et de format).
+
+- La page « Logo et vidéo » (`/admin/contenu.php`) ne sert plus qu'au logo et à la vidéo de la bannière d'accueil. Les anciennes adresses `/admin/photos.php` et `/admin/textes.php` mènent à « Contenu du site ».

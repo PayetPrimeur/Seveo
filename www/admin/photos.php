@@ -1,3 +1,3 @@
 <?php
-header('Location: /admin/contenu.php', true, 301);
+header('Location: /admin/editeur.php', true, 301);
 exit;
