@@ -4,6 +4,7 @@
     <?= tr('p', $pole['eyebrow'][0], $pole['eyebrow'][1], ['class' => 'eyebrow reveal']) ?>
     <h1 class="reveal d2"><?= e($kw['label'] . ' ' . $city['in']) ?> <em>· D&amp;S Seveo</em></h1>
     <p class="hero-lead reveal d3"><?= e(ucfirst($kw['lead']) . ' ' . $city['in'] . '.') ?></p>
+    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
   </div>
 </section>
 

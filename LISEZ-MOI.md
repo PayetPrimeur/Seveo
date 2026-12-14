@@ -177,3 +177,8 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 - Chaque associé (Damien, Sacha) a une carte avec sa fonction et 3 lignes « icône + titre + texte ». Une phrase s'affiche au-dessus et une en dessous.
 - Tout se modifie dans l'administration, page « Contenu », section « La maison » : textes FR/EN, fonction, photos et, pour chaque ligne, le choix de l'icône dans une liste de 15 (verre de vin, poignée de main, feuille, paysage, montagne, cœur, étoile, bouclier, boussole, poisson, goutte d'eau, soleil, outil, équipe, médaille, sport).
 - Pour ajouter une icône à la liste, il faut ajouter une ligne dans `icon_choices()` et `icon_svg()` (`app/texts.php`).
+
+## Bouton « Nous contacter » et bloc de présentation de l'accueil
+
+- Toutes les bannières (accueil, La maison, pôles, pages de référencement) ont un bouton « Nous contacter » : sur l'accueil il mène au formulaire en bas de page, ailleurs à `/contact`.
+- Le bloc « Une maison, trois univers » de l'accueil est refait : texte à gauche avec les deux associés et deux liens, photos des trois pôles à droite (cliquables), et les chiffres clés en dessous. Les textes et photos se modifient dans « Contenu » (accueil, La maison et chaque pôle).

@@ -4,6 +4,7 @@
     <?= tr('p', 'La maison', 'About us', ['class' => 'eyebrow reveal']) ?>
     <?= tx('h1', 'maison.hero_title', ['class' => 'reveal d2']) ?>
     <?= tx('p', 'maison.hero_lead', ['class' => 'hero-lead reveal d3']) ?>
+    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
   </div>
 </section>
 

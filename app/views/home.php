@@ -14,16 +14,44 @@
         <?= tr('a', 'Seveo ' . $p['short'][0], 'Seveo ' . $p['short'][1], ['href' => '/' . $slug]) ?>
       <?php endforeach ?>
     </div>
+    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '#contact']) ?></div>
   </div>
 </section>
 
 <section class="intro">
-  <div class="shell">
+  <div class="shell intro-grid">
     <div class="intro-copy">
       <?= tx('p', 'home.intro_eyebrow', ['class' => 'eyebrow']) ?>
       <?= tx('h2', 'home.intro_title') ?>
       <?= tx('p', 'home.intro_text') ?>
+      <div class="founders">
+        <?php foreach (['damien' => ['Damien', 'Portrait de Damien', 'Portrait of Damien'], 'sacha' => ['Sacha', 'Portrait de Sacha', 'Portrait of Sacha']] as $f => [$nm, $altFr, $altEn]): ?>
+        <div class="founder">
+          <img src="<?= e(site_image('founder-' . $f)) ?>" alt="<?= $altFr ?>" data-fr-alt="<?= $altFr ?>" data-en-alt="<?= $altEn ?>" width="66" height="66" loading="lazy">
+          <div><div class="name"><?= $nm ?></div><?= tx('div', 'maison.' . $f . '_role', ['class' => 'role']) ?></div>
+        </div>
+        <?php endforeach ?>
+      </div>
+      <div class="intro-act">
+        <?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta', 'href' => '#contact']) ?>
+        <?= tr('a', 'Découvrir la maison', 'Meet the team', ['class' => 'panel-link', 'href' => '/la-maison']) ?>
+      </div>
     </div>
+    <div class="intro-visual">
+      <?php foreach ($poles as $slug => $p): ?>
+      <a class="iv" href="/<?= e($slug) ?>" style="--hue:var(<?= e($p['hue']) ?>)">
+        <img src="<?= e(pole_image($slug)) ?>" alt="<?= e($p['alt'][0]) ?>" data-fr-alt="<?= e($p['alt'][0]) ?>" data-en-alt="<?= e($p['alt'][1]) ?>" loading="lazy">
+        <?= tr('span', 'Seveo ' . $p['short'][0], 'Seveo ' . $p['short'][1], ['class' => 'iv-name']) ?>
+      </a>
+      <?php endforeach ?>
+    </div>
+  </div>
+  <div class="shell">
+    <ul class="hist-stats intro-stats">
+      <li class="hist-stat"><b><span data-count="5">5</span>+</b><?= tx('span', 'maison.stat1') ?></li>
+      <li class="hist-stat"><b><span data-count="2">2</span></b><?= tx('span', 'maison.stat2') ?></li>
+      <li class="hist-stat"><b><span data-count="3">3</span></b><?= tx('span', 'maison.stat3') ?></li>
+    </ul>
   </div>
 </section>
 

@@ -7,6 +7,7 @@
     <ul class="tags reveal d4">
       <?php foreach ($pole['tags'] as $t): ?><?= tr('li', $t[0], $t[1]) ?><?php endforeach ?>
     </ul>
+    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
   </div>
 </section>
 

@@ -101,7 +101,7 @@ var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 tt.forEach(function(el){el.classList.add("ta");tio.observe(el)});
 setTimeout(function(){tt.forEach(function(el){if(!el.classList.contains("on")){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){tio.unobserve(el);play(el)}}})},1500);
 }
-var RV=".pcta,.sec-head,.maison-head>*,.founder,.contact-in>*,.contact-top>*,.contact-box,.cta-in>*,.ci-item,.intro-copy>*,.crea-card,.profile,.hist-in>*,.hist-stat,.seo-in>*,.seo-fig,.seo-contact-in>*,.seo-row,.opole,.offer>*,.cfilter,.panel,.qual,.sheet-media,.sheet-info>*,.resa-box,.sugg h2";
+var RV=".pcta,.sec-head,.maison-head>*,.founder,.contact-in>*,.contact-top>*,.contact-box,.cta-in>*,.ci-item,.intro-copy>*,.crea-card,.profile,.iv,.hist-in>*,.hist-stat,.seo-in>*,.seo-fig,.seo-contact-in>*,.seo-row,.opole,.offer>*,.cfilter,.panel,.qual,.sheet-media,.sheet-info>*,.resa-box,.sugg h2";
 var rv=[].slice.call(document.querySelectorAll(RV)).filter(function(el){if(el.classList.contains("ta")){el.classList.add("in");return false}return true});
 if(rv.length){
 var calm=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
