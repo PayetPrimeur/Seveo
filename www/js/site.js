@@ -15,11 +15,11 @@ function go(d){tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"})}
 pv.addEventListener("click",function(){go(-1)});nx.addEventListener("click",function(){go(1)});
 tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd()});
 document.querySelectorAll("[data-count]").forEach(function(el){
-var end=parseInt(el.getAttribute("data-count"),10);
+var end=parseInt(el.getAttribute("data-count"),10),sfx=el.textContent.trim().replace(/^\d+/,"");
 if(window.matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
-el.textContent="0";
+el.textContent="0"+sfx;
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.disconnect();
-var t0=null;function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1100);el.textContent=String(Math.round(end*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)}
+var t0=null;function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1100);el.textContent=String(Math.round(end*(1-Math.pow(1-k,3))))+sfx;if(k<1)requestAnimationFrame(step)}
 requestAnimationFrame(step)})},{threshold:.6});io2.observe(el)});
 document.querySelectorAll(".hero-video").forEach(function(v){
 var c=navigator.connection||{};

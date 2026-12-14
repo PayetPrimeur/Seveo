@@ -205,3 +205,5 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 - Technique : le mode édition est le site avec `?edit=1`, réservé à un administrateur connecté. Le fichier `www/js/editor.js` gère les clics, `app/admin/edit_save.php` enregistre (vérifications de session, de longueur et de format).
 
 - La page « Logo et vidéo » (`/admin/contenu.php`) ne sert plus qu'au logo et à la vidéo de la bannière d'accueil. Les anciennes adresses `/admin/photos.php` et `/admin/textes.php` mènent à « Contenu du site ».
+
+- Les trois chiffres clés de la page « La maison » (nombre et texte) se modifient dans « Contenu du site ». Le nombre peut s'écrire avec un signe (ex. « 12+ ») : il s'anime à l'affichage.

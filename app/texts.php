@@ -30,9 +30,12 @@ function site_text_defs(): array
         ['maison.hero_lead', 'La maison', 'Texte de la bannière', "Bienvenue chez D&S Seveo : une maison à taille humaine, née de la passion du vin, de la terre, de l'eau et du vivant.", 'Welcome to D&S Seveo: a human-sized house, born from a passion for wine, earth, water and the living world.'],
         ['maison.hist_title', 'La maison', 'Titre « Notre histoire »', 'Née sur le *terrain*', 'Born in the *field*'],
         ['maison.hist_text', 'La maison', 'Texte « Notre histoire »', 'D&S Seveo est née sur le terrain, après plus de 5 années passées à équiper des chais. Damien, président, et Sacha, associé, vous conseillent des produits sélectionnés et vous accompagnent du choix jusqu’à la mise en service.', 'D&S Seveo was born in the field, after more than 5 years spent equipping cellars. Damien, president, and Sacha, partner, advise you on carefully selected products and support you from the choice to commissioning.'],
-        ['maison.stat1', 'La maison', 'Chiffre clé 1 (5+)', 'années à équiper des chais', 'years equipping cellars'],
-        ['maison.stat2', 'La maison', 'Chiffre clé 2 (2)', 'associés à votre écoute', 'partners at your service'],
-        ['maison.stat3', 'La maison', 'Chiffre clé 3 (3)', 'pôles, une même exigence', 'divisions, one standard'],
+        ['maison.stat1_num', 'La maison', 'Chiffre clé 1 (le nombre)', '5+', '5+'],
+        ['maison.stat1', 'La maison', 'Chiffre clé 1 (le texte)', 'années à équiper des chais', 'years equipping cellars'],
+        ['maison.stat2_num', 'La maison', 'Chiffre clé 2 (le nombre)', '2', '2'],
+        ['maison.stat2', 'La maison', 'Chiffre clé 2 (le texte)', 'associés à votre écoute', 'partners at your service'],
+        ['maison.stat3_num', 'La maison', 'Chiffre clé 3 (le nombre)', '3', '3'],
+        ['maison.stat3', 'La maison', 'Chiffre clé 3 (le texte)', 'pôles, une même exigence', 'divisions, one standard'],
         ['maison.crea_title', 'La maison', 'Titre « Les créateurs »', 'Deux parcours, une même passion', 'Two paths, one shared passion'],
         ['maison.crea_lead', 'La maison', 'Phrase sous le titre des créateurs', 'Le goût du vin, le savoir-faire des amphores et une même vision de la qualité et du bien-être.', 'The taste of wine, amphora know-how and a shared vision of quality and well-being.'],
         ['maison.damien_role', 'La maison', 'Damien : fonction', 'Président-directeur général', 'Chairman and CEO'],
@@ -220,6 +223,14 @@ function tx(string $tag, string $slot, array $attrs = []): string
     [$fr, $en] = site_text($slot);
     if (edit_mode()) $attrs += ve_text_attrs($slot, $fr, $en);
     return tr($tag, text_html($fr), text_html($en), $attrs);
+}
+
+function stat_num(string $slot): string
+{
+    [$fr] = site_text($slot);
+    $attrs = [];
+    if (!edit_mode() && preg_match('/^\d{1,4}/', trim($fr), $m)) $attrs['data-count'] = $m[0];
+    return tx('span', $slot, $attrs);
 }
 
 function btn_tr(string $tag, string $key, array $attrs = []): string

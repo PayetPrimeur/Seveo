@@ -14,9 +14,9 @@
     <?= tx('h2', 'maison.hist_title') ?>
     <?= tx('p', 'maison.hist_text', ['class' => 'hist-lead']) ?>
     <ul class="hist-stats">
-      <li class="hist-stat"><b><span data-count="5">5</span>+</b><?= tx('span', 'maison.stat1') ?></li>
-      <li class="hist-stat"><b><span data-count="2">2</span></b><?= tx('span', 'maison.stat2') ?></li>
-      <li class="hist-stat"><b><span data-count="3">3</span></b><?= tx('span', 'maison.stat3') ?></li>
+      <li class="hist-stat"><b><?= stat_num('maison.stat1_num') ?></b><?= tx('span', 'maison.stat1') ?></li>
+      <li class="hist-stat"><b><?= stat_num('maison.stat2_num') ?></b><?= tx('span', 'maison.stat2') ?></li>
+      <li class="hist-stat"><b><?= stat_num('maison.stat3_num') ?></b><?= tx('span', 'maison.stat3') ?></li>
     </ul>
   </div>
 </section>
