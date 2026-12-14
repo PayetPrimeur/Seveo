@@ -181,7 +181,7 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 ## Bouton « Nous contacter » et bloc de présentation de l'accueil
 
 - Toutes les bannières (accueil, La maison, pôles, pages de référencement) ont un bouton « Nous contacter » : sur l'accueil il mène au formulaire en bas de page, ailleurs à `/contact`.
-- Le bloc « Une maison, trois univers » de l'accueil est refait : texte à gauche avec les deux associés et deux liens, photos des trois pôles à droite (cliquables), et les chiffres clés en dessous. Les textes et photos se modifient dans « Contenu » (accueil, La maison et chaque pôle).
+- Le bloc « Une maison, trois univers » de l'accueil contient le texte, les deux associés (photo, nom, fonction) et deux liens. Les photos des pôles et les chiffres clés n'y sont plus (déjà présents ailleurs sur la page). Les textes et photos se modifient dans « Contenu » (accueil, La maison et chaque pôle).
 
 ## Photos des produits du client
 

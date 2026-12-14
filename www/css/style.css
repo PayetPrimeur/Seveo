@@ -838,3 +838,6 @@ p strong,li strong,.hero-lead strong{font-weight:600;color:var(--fg)}
 @media (max-width:860px){.end-in{grid-template-columns:1fr}.end-info>div{grid-template-columns:6rem minmax(0,1fr)}}
 .end-copy .logo:not(.logo-img){width:104px}
 .end-copy .logo-img{width:auto;height:56px;max-width:200px}
+
+.intro-grid{grid-template-columns:minmax(0,1fr)}
+.intro-grid .intro-copy{max-width:68ch}

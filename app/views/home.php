@@ -37,21 +37,6 @@
         <?= tr('a', 'Découvrir la maison', 'Meet the team', ['class' => 'panel-link', 'href' => '/la-maison']) ?>
       </div>
     </div>
-    <div class="intro-visual">
-      <?php foreach ($poles as $slug => $p): ?>
-      <a class="iv" href="/<?= e($slug) ?>" style="--hue:var(<?= e($p['hue']) ?>)">
-        <img src="<?= e(pole_image($slug)) ?>" alt="<?= e($p['alt'][0]) ?>" data-fr-alt="<?= e($p['alt'][0]) ?>" data-en-alt="<?= e($p['alt'][1]) ?>" loading="lazy">
-        <?= tr('span', 'Seveo ' . $p['short'][0], 'Seveo ' . $p['short'][1], ['class' => 'iv-name']) ?>
-      </a>
-      <?php endforeach ?>
-    </div>
-  </div>
-  <div class="shell">
-    <ul class="hist-stats intro-stats">
-      <li class="hist-stat"><b><span data-count="5">5</span>+</b><?= tx('span', 'maison.stat1') ?></li>
-      <li class="hist-stat"><b><span data-count="2">2</span></b><?= tx('span', 'maison.stat2') ?></li>
-      <li class="hist-stat"><b><span data-count="3">3</span></b><?= tx('span', 'maison.stat3') ?></li>
-    </ul>
   </div>
 </section>
 
