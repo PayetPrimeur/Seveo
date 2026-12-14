@@ -83,14 +83,26 @@ var ICONS=null;try{ICONS=JSON.parse(document.getElementById("ve-icons").textCont
 function openIcon(n){
 var slot=n.getAttribute("data-icon-slot");
 var m=shell(n.getAttribute("data-icon-label")||"Icône");
-m.appendChild(el("p","ve-hint","Cliquez sur l’icône de votre choix : elle est enregistrée tout de suite."));
-var g=el("div","ve-icons"),err=el("p","ve-err");err.setAttribute("role","alert");
+m.appendChild(el("p","ve-hint","Envoyez l’image de votre choix (PNG, WebP ou JPG, de préférence carrée et sur fond transparent). Elle garde ses couleurs."));
+var err=el("p","ve-err");err.setAttribute("role","alert");
+var inp=el("input");inp.type="file";inp.accept="image/png,image/webp,image/jpeg";inp.hidden=true;m.appendChild(inp);
+function done(j,msg){[].forEach.call(document.querySelectorAll('[data-icon-slot="'+slot+'"]'),function(x){x.innerHTML=j.html});closeMod();toast(msg)}
+var up=el("div","ve-act"),ch=el("button","ve-save","Envoyer mon image");ch.type="button";
+var rs=el("button","ve-cancel","Icône d’origine");rs.type="button";
+up.appendChild(ch);up.appendChild(rs);m.appendChild(up);
+ch.addEventListener("click",function(){inp.click()});
+inp.addEventListener("change",function(){if(!inp.files.length)return;err.textContent="";ch.disabled=true;ch.textContent="Envoi…";
+var fd=new FormData();fd.append("do","icon_upload");fd.append("slot",slot);fd.append("photo",inp.files[0]);
+post(fd).then(function(j){done(j,"Image enregistrée")}).catch(function(e){err.textContent=e.message;ch.disabled=false;ch.textContent="Envoyer mon image"})});
+rs.addEventListener("click",function(){err.textContent="";var fd=new FormData();fd.append("do","icon_reset");fd.append("slot",slot);
+post(fd).then(function(j){done(j,"Icône d’origine rétablie")}).catch(function(e){err.textContent=e.message})});
+m.appendChild(el("p","ve-hint","Ou choisissez un pictogramme prêt à l’emploi :"));
+var g=el("div","ve-icons");
 Object.keys(ICONS).forEach(function(k){
 var b=el("button","ve-ic");b.type="button";b.title=ICONS[k].label;b.setAttribute("aria-label",ICONS[k].label);b.innerHTML=ICONS[k].svg;
 b.appendChild(el("span",null,ICONS[k].label));
-b.addEventListener("click",function(){
-err.textContent="";var fd=new FormData();fd.append("do","icon");fd.append("slot",slot);fd.append("icon",k);
-post(fd).then(function(j){[].forEach.call(document.querySelectorAll('[data-icon-slot="'+slot+'"]'),function(x){x.innerHTML=j.svg});closeMod();toast("Icône enregistrée")}).catch(function(e){err.textContent=e.message})});
+b.addEventListener("click",function(){err.textContent="";var fd=new FormData();fd.append("do","icon");fd.append("slot",slot);fd.append("icon",k);
+post(fd).then(function(j){done(j,"Icône enregistrée")}).catch(function(e){err.textContent=e.message})});
 g.appendChild(b)});
 m.appendChild(g);m.appendChild(err);
 var row=el("div","ve-act"),cl=el("button","ve-cancel","Fermer");cl.type="button";cl.addEventListener("click",closeMod);row.appendChild(cl);m.appendChild(row)}

@@ -242,12 +242,19 @@ function stat_num(string $slot): string
     return tx('span', $slot, $attrs);
 }
 
+function icon_html(string $slot): string
+{
+    $file = site_images_map()[$slot] ?? null;
+    if ($file !== null && logo_name_ok($file)) return '<img class="ico ico-img" src="' . e(image_url($file)) . '" alt="" width="24" height="24" loading="lazy">';
+    return icon_svg(site_text($slot)[0]);
+}
+
 function icon_slot(string $slot): string
 {
-    $svg = icon_svg(site_text($slot)[0]);
-    if (!edit_mode()) return $svg;
+    $html = icon_html($slot);
+    if (!edit_mode()) return $html;
     $d = site_text_defs()[$slot] ?? ['label' => $slot];
-    return '<span class="ve-ico" role="button" tabindex="0" data-icon-slot="' . e($slot) . '" data-icon-label="' . e($d['label']) . '" title="Changer l’icône">' . $svg . '</span>';
+    return '<span class="ve-ico" role="button" tabindex="0" data-icon-slot="' . e($slot) . '" data-icon-label="' . e($d['label']) . '" title="Changer l’icône">' . $html . '</span>';
 }
 
 function icon_library_json(): string

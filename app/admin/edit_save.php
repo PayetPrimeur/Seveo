@@ -49,13 +49,25 @@ if ($do === 'text') {
     ve_out(['ok' => true, 'fr' => text_html($cf), 'en' => text_html($ce), 'rawFr' => $cf, 'rawEn' => $ce]);
 }
 
-if ($do === 'icon') {
-    $key = (string)($_POST['icon'] ?? '');
+if (in_array($do, ['icon', 'icon_upload', 'icon_reset'], true)) {
     $defs = site_text_defs();
     if (!preg_match('/_icon$/', $slot) || !isset($defs[$slot])) ve_out(['error' => 'Icône inconnue.'], 404);
-    if (!isset(icon_choices()[$key])) ve_out(['error' => 'Choisissez une icône de la liste.'], 422);
-    if ($key === $defs[$slot]['fr']) site_text_reset($slot); else site_text_save($slot, $key, $key);
-    ve_out(['ok' => true, 'svg' => icon_svg($key)]);
+    if ($do === 'icon_reset') {
+        site_image_reset($slot);
+        site_text_reset($slot);
+    } elseif ($do === 'icon_upload') {
+        $f = $_FILES['photo'] ?? null;
+        if (!$f || (int)$f['error'] === UPLOAD_ERR_NO_FILE) ve_out(['error' => 'Choisissez d’abord une image.'], 422);
+        [$file, $err] = logo_process($f, 256);
+        if ($err) ve_out(['error' => str_replace(['un logo', 'du logo', 'Logo'], ['une image', 'de l’image', 'Image'], $err)], 422);
+        site_image_set($slot, $file);
+    } else {
+        $key = (string)($_POST['icon'] ?? '');
+        if (!isset(icon_choices()[$key])) ve_out(['error' => 'Choisissez une icône de la liste.'], 422);
+        site_image_reset($slot);
+        if ($key === $defs[$slot]['fr']) site_text_reset($slot); else site_text_save($slot, $key, $key);
+    }
+    ve_out(['ok' => true, 'html' => icon_html($slot)]);
 }
 
 if ($do === 'image' || $do === 'image_reset') {

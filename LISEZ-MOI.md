@@ -208,4 +208,4 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 
 - Les trois chiffres clés de la page « La maison » (nombre et texte) se modifient dans « Contenu du site ». Le nombre peut s'écrire avec un signe (ex. « 12+ ») : il s'anime à l'affichage.
 
-- Les icônes (blocs « Nos engagements » et profils de la page « La maison ») se changent dans « Contenu du site » : un clic sur l'icône ouvre la liste des icônes disponibles.
+- Les icônes (blocs « Nos engagements » et profils de la page « La maison ») se changent dans « Contenu du site » : un clic sur l'icône permet d'envoyer sa propre image (PNG, WebP ou JPG, de préférence sur fond transparent) ou de choisir un pictogramme prêt à l'emploi, et de rétablir l'icône d'origine.

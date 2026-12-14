@@ -147,7 +147,7 @@ function logo_html(string $extra = '', bool $role = true): string
     return '<svg class="' . e($cls) . '" viewBox="0 0 300 135"' . ($role ? ' role="img" aria-label="D&amp;S Seveo"' : '') . '><use href="#ds-seveo"></use></svg>';
 }
 
-function logo_process(array $f): array
+function logo_process(array $f, int $max = 900): array
 {
     $err = (int)($f['error'] ?? UPLOAD_ERR_NO_FILE);
     if ($err !== UPLOAD_ERR_OK) return [null, upload_error_message($err)];
@@ -166,7 +166,6 @@ function logo_process(array $f): array
     if (!function_exists($loader)) return [null, 'Format non pris en charge par ce serveur.'];
     $src = @$loader($tmp);
     if (!$src) return [null, 'Image illisible ou abîmée.'];
-    $max = 900;
     $r = min(1.0, $max / max($w, $h));
     $nw = max(1, (int)round($w * $r)); $nh = max(1, (int)round($h * $r));
     $dst = imagecreatetruecolor($nw, $nh);
