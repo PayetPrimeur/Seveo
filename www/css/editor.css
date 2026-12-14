@@ -48,3 +48,13 @@ body.vs{margin:0;background:#050b16;color:var(--ve-fg);font:400 1rem/1.5 "Jost",
 .vs-stage iframe{width:100%;height:100%;border:0;background:#07101f}
 .vs-stage.is-mobile{background:#1a2234;padding:14px 0}
 .vs-stage.is-mobile iframe{width:390px;max-width:100%;height:100%;border:1px solid rgba(255,255,255,.2);border-radius:14px}
+
+.ve-ico{display:inline-flex;cursor:pointer;border-radius:10px;outline:1px dashed transparent;outline-offset:4px;transition:outline-color .15s;position:relative}
+.ve-ico:hover,.ve-ico:focus-visible{outline-color:var(--ve-gold)}
+.qual-ico .ve-ico{width:100%;height:100%}
+.qual-ico .ve-ico .ico{width:100%;height:100%}
+.ve-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:14px 0}
+.ve-ic{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ve-fg);cursor:pointer;font:inherit}
+.ve-ic:hover{border-color:var(--ve-gold);color:var(--ve-gold)}
+.ve-ic svg{width:32px;height:32px}
+.ve-ic span{font-size:.72rem;line-height:1.2}

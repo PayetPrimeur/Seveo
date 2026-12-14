@@ -79,6 +79,22 @@ save.addEventListener("click",doSave);
 m.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();doSave()}});
 setTimeout(function(){(last||fr).focus()},30)}
 
+var ICONS=null;try{ICONS=JSON.parse(document.getElementById("ve-icons").textContent)}catch(e){ICONS={}}
+function openIcon(n){
+var slot=n.getAttribute("data-icon-slot");
+var m=shell(n.getAttribute("data-icon-label")||"Icône");
+m.appendChild(el("p","ve-hint","Cliquez sur l’icône de votre choix : elle est enregistrée tout de suite."));
+var g=el("div","ve-icons"),err=el("p","ve-err");err.setAttribute("role","alert");
+Object.keys(ICONS).forEach(function(k){
+var b=el("button","ve-ic");b.type="button";b.title=ICONS[k].label;b.setAttribute("aria-label",ICONS[k].label);b.innerHTML=ICONS[k].svg;
+b.appendChild(el("span",null,ICONS[k].label));
+b.addEventListener("click",function(){
+err.textContent="";var fd=new FormData();fd.append("do","icon");fd.append("slot",slot);fd.append("icon",k);
+post(fd).then(function(j){[].forEach.call(document.querySelectorAll('[data-icon-slot="'+slot+'"]'),function(x){x.innerHTML=j.svg});closeMod();toast("Icône enregistrée")}).catch(function(e){err.textContent=e.message})});
+g.appendChild(b)});
+m.appendChild(g);m.appendChild(err);
+var row=el("div","ve-act"),cl=el("button","ve-cancel","Fermer");cl.type="button";cl.addEventListener("click",closeMod);row.appendChild(cl);m.appendChild(row)}
+
 function setImg(slot,url){
 [].forEach.call(document.querySelectorAll('img[data-img-slot="'+slot+'"]'),function(i){i.src=url})}
 function openImg(img){
@@ -121,6 +137,8 @@ var t=e.target;if(!t.closest)return;
 if(t.closest(".ve-modal,.ve-ov,.ve-pill"))return;
 var ib=t.closest(".ve-imgbtn");
 if(ib){e.preventDefault();e.stopPropagation();openImg(ib._img);return}
+var ic=t.closest("[data-icon-slot]");
+if(ic){e.preventDefault();e.stopPropagation();openIcon(ic);return}
 var n=t.closest("[data-slot]");
 if(!n){var c=t.closest("a,button");if(c)n=c.querySelector("[data-slot]")}
 if(n){e.preventDefault();e.stopPropagation();openText(n)}

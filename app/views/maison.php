@@ -46,7 +46,7 @@
         <ul class="profile-list">
           <?php for ($n = 1; $n <= 3; $n++): ?>
           <li>
-            <?= icon_svg(site_text('maison.' . $f . '_' . $n . '_icon')[0]) ?>
+            <?= icon_slot('maison.' . $f . '_' . $n . '_icon') ?>
             <div>
               <?= tx('strong', 'maison.' . $f . '_' . $n . '_title') ?>
               <?= tx('span', 'maison.' . $f . '_' . $n . '_text') ?>

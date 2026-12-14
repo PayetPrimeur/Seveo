@@ -66,10 +66,13 @@ function site_text_defs(): array
         ['contact.text', 'Contact', 'Texte du bloc', 'Un chai à équiper, un potager à irriguer, un bassin à rééquilibrer, des séances à organiser ? Dites-nous ce que vous cherchez : nous répondons sous deux jours ouvrés.', 'A cellar to equip, a garden to irrigate, a pond to rebalance, sessions to arrange? Tell us what you are looking for — we reply within two working days.'],
 
         ['quals.title', 'Engagements (accueil et La maison)', 'Titre « Nos engagements »', 'Ce que nous vous promettons', 'What we promise you'],
+        ['quals.1_icon', 'Engagements (accueil et La maison)', 'Engagement 1 : icône', 'loupe', 'loupe'],
         ['quals.1_title', 'Engagements (accueil et La maison)', 'Engagement 1 : titre', 'Fabricants choisis un à un', 'Makers chosen one by one'],
         ['quals.1_text', 'Engagements (accueil et La maison)', 'Engagement 1 : texte', 'Chaque produit vient d’un fabricant que nous avons sélectionné pour la qualité de son travail.', 'Every product comes from a maker we have selected for the quality of their work.'],
+        ['quals.2_icon', 'Engagements (accueil et La maison)', 'Engagement 2 : icône', 'pousse', 'pousse'],
         ['quals.2_title', 'Engagements (accueil et La maison)', 'Engagement 2 : titre', 'Matières qui durent', 'Materials built to last'],
         ['quals.2_text', 'Engagements (accueil et La maison)', 'Engagement 2 : texte', 'Terre cuite non émaillée, fûts, solutions naturelles : des produits pensés pour traverser le temps.', 'Unglazed terracotta, barrels, natural solutions: products made to stand the test of time.'],
+        ['quals.3_icon', 'Engagements (accueil et La maison)', 'Engagement 3 : icône', 'casque', 'casque'],
         ['quals.3_title', 'Engagements (accueil et La maison)', 'Engagement 3 : titre', 'Un accompagnement complet', 'Support all the way'],
         ['quals.3_text', 'Engagements (accueil et La maison)', 'Engagement 3 : texte', 'Nous vous conseillons avant le choix et restons à vos côtés après la livraison.', 'We advise you before you choose and stay by your side after delivery.'],
 
@@ -147,6 +150,9 @@ function icon_choices(): array
         'equipe' => 'Équipe',
         'medaille' => 'Médaille',
         'velo' => 'Sport',
+        'loupe' => 'Loupe',
+        'pousse' => 'Jeune pousse',
+        'casque' => 'Casque d’écoute',
     ];
 }
 
@@ -169,6 +175,9 @@ function icon_svg(string $key): string
         'equipe' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.700a3.5 3.5 0 0 1 0 6.600M18 14a6.5 6.5 0 0 1 3.5 6"/>',
         'medaille' => '<circle cx="12" cy="9" r="5.5"/><path d="m8.5 14 -1.5 7 5-2.5 5 2.5-1.5-7"/>',
         'velo' => '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+        'loupe' => '<circle cx="10" cy="10" r="6"/><path d="M14.500 14.500 20 20"/><path d="m7.250 10.250 2 2 3.500-4"/>',
+        'pousse' => '<path d="M4.500 19.500C4.500 10 10.500 4.500 20 4c0 9.500-5 15.500-13.500 15.500"/><path d="M4.500 19.500 13 11"/>',
+        'casque' => '<path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect x="3.500" y="13" width="3.500" height="6" rx="1.500"/><rect x="17" y="13" width="3.500" height="6" rx="1.500"/><path d="M18.750 19c0 2-2 3-5.500 3"/>',
     ];
     $p = $paths[$key] ?? $paths['etoile'];
     return '<svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
@@ -231,6 +240,21 @@ function stat_num(string $slot): string
     $attrs = [];
     if (!edit_mode() && preg_match('/^\d{1,4}/', trim($fr), $m)) $attrs['data-count'] = $m[0];
     return tx('span', $slot, $attrs);
+}
+
+function icon_slot(string $slot): string
+{
+    $svg = icon_svg(site_text($slot)[0]);
+    if (!edit_mode()) return $svg;
+    $d = site_text_defs()[$slot] ?? ['label' => $slot];
+    return '<span class="ve-ico" role="button" tabindex="0" data-icon-slot="' . e($slot) . '" data-icon-label="' . e($d['label']) . '" title="Changer l’icône">' . $svg . '</span>';
+}
+
+function icon_library_json(): string
+{
+    $o = [];
+    foreach (icon_choices() as $k => $l) $o[$k] = ['label' => $l, 'svg' => icon_svg($k)];
+    return json_encode($o, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 }
 
 function btn_tr(string $tag, string $key, array $attrs = []): string

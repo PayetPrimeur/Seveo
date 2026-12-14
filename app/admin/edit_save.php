@@ -49,6 +49,15 @@ if ($do === 'text') {
     ve_out(['ok' => true, 'fr' => text_html($cf), 'en' => text_html($ce), 'rawFr' => $cf, 'rawEn' => $ce]);
 }
 
+if ($do === 'icon') {
+    $key = (string)($_POST['icon'] ?? '');
+    $defs = site_text_defs();
+    if (!preg_match('/_icon$/', $slot) || !isset($defs[$slot])) ve_out(['error' => 'Icône inconnue.'], 404);
+    if (!isset(icon_choices()[$key])) ve_out(['error' => 'Choisissez une icône de la liste.'], 422);
+    if ($key === $defs[$slot]['fr']) site_text_reset($slot); else site_text_save($slot, $key, $key);
+    ve_out(['ok' => true, 'svg' => icon_svg($key)]);
+}
+
 if ($do === 'image' || $do === 'image_reset') {
     $slots = site_image_slots();
     if (!isset($slots[$slot]) || !preg_match('/^(pole|home-panel|founder|seo)-/', $slot)) ve_out(['error' => 'Photo inconnue.'], 404);

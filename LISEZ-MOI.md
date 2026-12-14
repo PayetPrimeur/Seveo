@@ -207,3 +207,5 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 - La page « Logo et vidéo » (`/admin/contenu.php`) ne sert plus qu'au logo et à la vidéo de la bannière d'accueil. Les anciennes adresses `/admin/photos.php` et `/admin/textes.php` mènent à « Contenu du site ».
 
 - Les trois chiffres clés de la page « La maison » (nombre et texte) se modifient dans « Contenu du site ». Le nombre peut s'écrire avec un signe (ex. « 12+ ») : il s'anime à l'affichage.
+
+- Les icônes (blocs « Nos engagements » et profils de la page « La maison ») se changent dans « Contenu du site » : un clic sur l'icône ouvre la liste des icônes disponibles.

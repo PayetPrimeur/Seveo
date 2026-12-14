@@ -89,6 +89,6 @@ $ogimg = $base . ($page['image'] ?? '/assets/hero-grapes.jpg');
   </div>
 </footer>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
-<?php if (edit_mode()): ?><script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/editor.js')) ?>" data-csrf="<?= e(csrf_token()) ?>"></script><?php endif ?>
+<?php if (edit_mode()): ?><script nonce="<?= CSP_NONCE ?>" type="application/json" id="ve-icons"><?= icon_library_json() ?></script><script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/editor.js')) ?>" data-csrf="<?= e(csrf_token()) ?>"></script><?php endif ?>
 </body>
 </html>
