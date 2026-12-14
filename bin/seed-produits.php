@@ -18,9 +18,6 @@ $list = [
         ['Tours de culture', 'Poterie Jamet', 'Tours de culture en terre cuite pour cultiver en hauteur.'],
     ],
     'environnement' => [
-        ['Aqua-Osmose', 'Aqua-Osmose', 'Traitement naturel de l’eau des bassins et des baignades biologiques.'],
-        ['Grunton', 'Biomanity', 'Amendement organo-minéral en granulés qui retient l’eau dans le sol.'],
-        ['Vetsorb', 'Biomanity', 'Litières et substrats minéraux pour assainir les bâtiments d’élevage.'],
         ['Miscanthus', '', 'Miscanthus pour le paillage et la litière.'],
     ],
 ];
@@ -35,9 +32,6 @@ $en = [
     'Abreuvoirs à abeilles' => ['Bee waterers', 'Terracotta waterers that give bees and pollinators somewhere to drink.'],
     'Cloches' => ['Cloches', 'Terracotta cloches to protect your crops and bring them on.'],
     'Tours de culture' => ['Growing towers', 'Terracotta growing towers for growing upwards.'],
-    'Aqua-Osmose' => ['Aqua-Osmose', 'Natural water treatment for ponds and natural swimming pools.'],
-    'Grunton' => ['Grunton', 'Organo-mineral granular soil conditioner that holds water in the soil.'],
-    'Vetsorb' => ['Vetsorb', 'Mineral bedding and substrates to keep livestock buildings healthy.'],
     'Miscanthus' => ['Miscanthus', 'Miscanthus for mulching and bedding.'],
 ];
 

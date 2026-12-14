@@ -13,7 +13,7 @@ function poles(): array
                 'Jamet and Demetra amphorae, Bossuet barrels and Dupin packaging. We work with several makers to find the clay, the shape and the volume that suit your cuvée.',
             ],
             'tags' => [['Amphores Demetra', 'Demetra amphorae'], ['Amphores Jamet', 'Jamet amphorae'], ['Fûts Bossuet', 'Bossuet barrels'], ['Emballages Dupin', 'Dupin packaging']],
-            'alt'  => ['Amphore Demetra en terre cuite sur un fond bleu nuit', 'Demetra terracotta amphora on a navy background'],
+            'alt'  => ['Jarres en terre cuite alignées dans un chai, devant des rangées de barriques', 'Terracotta wine jars lined up in a cellar in front of rows of barrels'],
         ],
         'terra' => [
             'hue' => '--terra', 'image' => 'terra.jpg', 'source' => 'Poterie Jamet',

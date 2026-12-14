@@ -182,3 +182,9 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 
 - Toutes les bannières (accueil, La maison, pôles, pages de référencement) ont un bouton « Nous contacter » : sur l'accueil il mène au formulaire en bas de page, ailleurs à `/contact`.
 - Le bloc « Une maison, trois univers » de l'accueil est refait : texte à gauche avec les deux associés et deux liens, photos des trois pôles à droite (cliquables), et les chiffres clés en dessous. Les textes et photos se modifient dans « Contenu » (accueil, La maison et chaque pôle).
+
+## Photos des produits du client
+
+- Les visuels envoyés par le client (retouchés : texte retiré, taille doublée) sont dans `bin/photos/`.
+- `ajouter-photos.bat` (double-clic, après `demarrer.bat`) crée les produits correspondants s'ils n'existent pas (Amphores Demetra, Poterie Jamet, Aqua-Osmose, Grunton Classic, Grunton Protect, KiSwell, Vetsorb A, Vetsorb B, Vetsorb Dry Bed) et leur ajoute la photo. Un produit qui a déjà une photo n'est pas modifié. Prix « sur demande ».
+- L'image de bannière de Seveo Wine est de nouveau l'ancienne (jarres dans un chai).
