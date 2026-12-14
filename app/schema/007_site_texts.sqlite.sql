@@ -1,0 +1,6 @@
+CREATE TABLE site_texts (
+  slot TEXT NOT NULL PRIMARY KEY,
+  fr TEXT NOT NULL,
+  en TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL
+);

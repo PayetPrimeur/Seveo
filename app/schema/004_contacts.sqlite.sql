@@ -1,0 +1,12 @@
+CREATE TABLE contacts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL DEFAULT '',
+  topic TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'new',
+  email_sent INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  ip_hash TEXT NOT NULL DEFAULT ''
+);

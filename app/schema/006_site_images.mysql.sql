@@ -1,0 +1,5 @@
+CREATE TABLE site_images (
+  slot VARCHAR(60) NOT NULL PRIMARY KEY,
+  file VARCHAR(40) NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

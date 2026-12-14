@@ -1,0 +1,6 @@
+CREATE TABLE site_texts (
+  slot VARCHAR(80) NOT NULL PRIMARY KEY,
+  fr TEXT NOT NULL,
+  en TEXT NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

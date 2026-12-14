@@ -1,0 +1,1 @@
+ALTER TABLE reservations ADD COLUMN ip_hash TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,11 @@
+UPDATE items SET pole = 'environnement' WHERE pole = 'aqua';
+UPDATE categories SET pole = 'environnement' WHERE pole = 'aqua';
+UPDATE categories SET name = 'Environnement', slug = 'environnement', name_en = 'Environment' WHERE pole = 'environnement' AND is_default = 1;
+UPDATE reservations SET item_id = NULL WHERE item_id IN (SELECT id FROM items WHERE pole IN ('bien-etre', 'living'));
+DELETE FROM item_images WHERE item_id IN (SELECT id FROM items WHERE pole IN ('bien-etre', 'living'));
+DELETE FROM items WHERE pole IN ('bien-etre', 'living');
+DELETE FROM categories WHERE pole IN ('bien-etre', 'living');
+UPDATE site_texts SET slot = REPLACE(slot, 'pole.aqua.', 'pole.environnement.') WHERE slot LIKE 'pole.aqua.%';
+DELETE FROM site_texts WHERE slot LIKE 'pole.bien-etre.%' OR slot LIKE 'pole.living.%' OR slot LIKE 'seo.bien-etre.%' OR slot LIKE 'seo.mobilier-de-luxe.%' OR slot IN ('home.intro_wine', 'home.intro_terra', 'home.intro_aqua', 'home.intro_bien-etre', 'home.intro_living');
+UPDATE site_images SET slot = REPLACE(slot, '-aqua', '-environnement') WHERE slot IN ('pole-aqua', 'home-panel-aqua');
+DELETE FROM site_images WHERE slot IN ('pole-bien-etre', 'pole-living', 'home-panel-bien-etre', 'home-panel-living', 'seo-bien-etre', 'seo-mobilier-de-luxe') OR slot LIKE 'home-arch-%';
