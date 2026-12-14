@@ -191,5 +191,5 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 
 ## Bandeau de fin de l'accueil
 
-- Sous le formulaire de contact, un bandeau reprend le logo, un titre et un texte (modifiables dans « Contenu » > Accueil), les boutons « Nous écrire » et « Nous appeler », et les informations de l'entreprise : adresse, e-mail, téléphone, société, SIRET, délai de réponse.
-- L'adresse, la société et le SIRET viennent du bloc `legal` de `app/config.php` ; l'e-mail et le téléphone de `contact_email` et `contact_phone`. Sans téléphone, la ligne et le bouton « Nous appeler » disparaissent.
+- Sous le formulaire de contact, un bandeau reprend le logo, un titre et un texte (modifiables dans « Contenu » > Accueil), les boutons « Nous écrire » et « Nous appeler », et les coordonnées : adresse, e-mail, téléphone.
+- L'adresse vient du bloc `legal` de `app/config.php` ; l'e-mail et le téléphone de `contact_email` et `contact_phone`. Sans téléphone, la ligne et le bouton « Nous appeler » disparaissent.
