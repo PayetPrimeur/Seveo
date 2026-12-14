@@ -8,6 +8,8 @@ function site_text_defs(): array
     $rows = [
         ['home.hero_title', 'Accueil', 'Titre de la bannière', 'Trois univers, une même *exigence*.', 'Three worlds, one *standard*.'],
         ['home.hero_lead', 'Accueil', 'Texte de la bannière', "Trois pôles, une seule maison. Des fabricants choisis un à un, des matières qui traversent le temps, et un accompagnement qui ne s'arrête pas à la livraison.", 'Three divisions, one house. Makers chosen one by one, materials built to last, and a partnership that does not end at delivery.'],
+        ['home.end_title', 'Accueil', 'Bandeau de fin : titre', 'D&S Seveo, *à votre écoute*', 'D&S Seveo, *at your service*'],
+        ['home.end_text', 'Accueil', 'Bandeau de fin : texte', 'Un projet, une question, un besoin de conseil ? Damien et Sacha vous répondent sous deux jours ouvrés.', 'A project, a question, need some advice? Damien and Sacha will get back to you within two working days.'],
         ['home.intro_eyebrow', 'Accueil', 'Petit titre du bloc de présentation', 'Bienvenue chez Seveo', 'Welcome to Seveo'],
         ['home.intro_title', 'Accueil', 'Titre du bloc de présentation', 'Une maison, *trois univers*', 'One house, *three worlds*'],
         ['home.intro_text', 'Accueil', 'Texte du bloc de présentation', 'D&S Seveo est née sur le terrain, après plus de 5 années passées à équiper des chais. Damien, président, et Sacha, associé, vous conseillent des produits sélectionnés et vous accompagnent du choix jusqu’à la mise en service.', 'D&S Seveo was born in the field, after more than 5 years spent equipping cellars. Damien, president, and Sacha, partner, advise you on carefully selected products and support you from the choice to commissioning.'],

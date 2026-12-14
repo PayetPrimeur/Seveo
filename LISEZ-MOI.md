@@ -188,3 +188,8 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 - Les visuels envoyés par le client (retouchés : texte retiré, taille doublée) sont dans `bin/photos/`.
 - `ajouter-photos.bat` (double-clic, après `demarrer.bat`) crée les produits correspondants s'ils n'existent pas (Amphores Demetra, Poterie Jamet, Aqua-Osmose, Grunton Classic, Grunton Protect, KiSwell, Vetsorb A, Vetsorb B, Vetsorb Dry Bed) et leur ajoute la photo. Un produit qui a déjà une photo n'est pas modifié. Prix « sur demande ».
 - L'image de bannière de Seveo Wine est de nouveau l'ancienne (jarres dans un chai).
+
+## Bandeau de fin de l'accueil
+
+- Sous le formulaire de contact, un bandeau reprend le logo, un titre et un texte (modifiables dans « Contenu » > Accueil), les boutons « Nous écrire » et « Nous appeler », et les informations de l'entreprise : adresse, e-mail, téléphone, société, SIRET, délai de réponse.
+- L'adresse, la société et le SIRET viennent du bloc `legal` de `app/config.php` ; l'e-mail et le téléphone de `contact_email` et `contact_phone`. Sans téléphone, la ligne et le bouton « Nous appeler » disparaissent.

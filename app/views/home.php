@@ -104,3 +104,27 @@
     </div>
   </div>
 </section>
+
+<section class="endband" aria-label="D&amp;S Seveo">
+  <div class="shell end-in">
+    <div class="end-copy">
+      <?= logo_html() ?>
+      <?= tx('h2', 'home.end_title') ?>
+      <?= tx('p', 'home.end_text') ?>
+      <div class="end-act">
+        <?php $endMail = (string)config('contact_email', ''); $endPhone = (string)config('contact_phone', ''); ?>
+        <?= tr('a', 'Nous écrire', 'Write to us', ['class' => 'btn btn-cta', 'href' => $endMail !== '' ? 'mailto:' . $endMail : '/contact']) ?>
+        <?php if ($endPhone !== ''): ?><?= tr('a', 'Nous appeler', 'Call us', ['class' => 'panel-link', 'href' => 'tel:' . preg_replace('/[^\d+]/', '', $endPhone)]) ?>
+        <?php else: ?><?= tr('a', 'Découvrir nos pôles', 'Explore our divisions', ['class' => 'panel-link', 'href' => '#poles']) ?><?php endif ?>
+      </div>
+    </div>
+    <dl class="end-info">
+      <div><?= tr('dt', 'Adresse', 'Address') ?><dd><?= e(legal('address')) ?></dd></div>
+      <?php if ($endMail !== ''): ?><div><?= tr('dt', 'E-mail', 'Email') ?><dd><a href="mailto:<?= e($endMail) ?>"><?= e($endMail) ?></a></dd></div><?php endif ?>
+      <?php if ($endPhone !== ''): ?><div><?= tr('dt', 'Téléphone', 'Phone') ?><dd><a href="tel:<?= e(preg_replace('/[^\d+]/', '', $endPhone)) ?>"><?= e($endPhone) ?></a></dd></div><?php endif ?>
+      <div><?= tr('dt', 'Société', 'Company') ?><dd><?= e(legal('company')) ?> · <?= e(legal('form')) ?></dd></div>
+      <div><?= tr('dt', 'SIRET', 'SIRET') ?><dd><?= e(legal('siret')) ?></dd></div>
+      <div><?= tr('dt', 'Réponse', 'Reply') ?><?= tr('dd', 'Sous deux jours ouvrés', 'Within two working days') ?></div>
+    </dl>
+  </div>
+</section>
