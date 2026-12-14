@@ -1,5 +1,5 @@
 <section class="hero phero">
-  <img class="hero-bg" src="<?= e(pole_image($slug)) ?>" alt="" aria-hidden="true">
+  <img class="hero-bg" src="<?= e(pole_image($slug)) ?>" alt="" aria-hidden="true"<?= img_attr('pole-' . $slug) ?>>
   <div class="shell hero-in">
     <?= tr('p', $pole['eyebrow'][0], $pole['eyebrow'][1], ['class' => 'eyebrow reveal']) ?>
     <?= tr('h1', 'Seveo <span>' . $pole['short'][0] . '</span>', 'Seveo <span>' . $pole['short'][1] . '</span>', ['class' => 'reveal d2']) ?>
@@ -7,7 +7,7 @@
     <ul class="tags reveal d4">
       <?php foreach ($pole['tags'] as $t): ?><?= tr('li', $t[0], $t[1]) ?><?php endforeach ?>
     </ul>
-    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
+    <div class="hero-act"><?= btn_tr('a', 'contact', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
   </div>
 </section>
 
@@ -15,7 +15,7 @@
   <div class="pcta">
     <div class="pcta-copy">
       <?= tx('p', 'pole.' . $slug . '.cta_text') ?>
-      <?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'pcta-link', 'href' => '/contact']) ?>
+      <?= btn_tr('a', 'contact', ['class' => 'pcta-link', 'href' => '/contact']) ?>
     </div>
     <?= tx('h2', 'pole.' . $slug . '.cta_title') ?>
   </div>

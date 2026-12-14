@@ -5,6 +5,6 @@
       <?= tx('h2', 'cta.title') ?>
       <?= tx('p', 'cta.text') ?>
     </div>
-    <?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta', 'href' => '/contact']) ?>
+    <?= btn_tr('a', 'contact', ['class' => 'btn btn-cta', 'href' => '/contact']) ?>
   </div>
 </section>

@@ -4,7 +4,7 @@
     <?= tr('p', 'La maison', 'About us', ['class' => 'eyebrow reveal']) ?>
     <?= tx('h1', 'maison.hero_title', ['class' => 'reveal d2']) ?>
     <?= tx('p', 'maison.hero_lead', ['class' => 'hero-lead reveal d3']) ?>
-    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
+    <div class="hero-act"><?= btn_tr('a', 'contact', ['class' => 'btn btn-cta reveal d5', 'href' => '/contact']) ?></div>
   </div>
 </section>
 
@@ -33,7 +33,7 @@
     <div class="founders founders-big">
       <?php foreach (['damien' => ['Damien', 'Portrait de Damien, président-directeur général de D&amp;S Seveo', 'Portrait of Damien, chairman and CEO of D&amp;S Seveo'], 'sacha' => ['Sacha', 'Portrait de Sacha, associé de D&amp;S Seveo', 'Portrait of Sacha, partner at D&amp;S Seveo']] as $f => [$nm, $altFr, $altEn]): ?>
       <div class="founder">
-        <img src="<?= e(site_image('founder-' . $f)) ?>" alt="<?= $altFr ?>" data-fr-alt="<?= $altFr ?>" data-en-alt="<?= $altEn ?>" width="132" height="132" loading="lazy">
+        <img src="<?= e(site_image('founder-' . $f)) ?>" alt="<?= $altFr ?>" data-fr-alt="<?= $altFr ?>" data-en-alt="<?= $altEn ?>" width="132" height="132" loading="lazy"<?= img_attr('founder-' . $f) ?>>
         <div><div class="name"><?= $nm ?></div><?= tx('div', 'maison.' . $f . '_role', ['class' => 'role']) ?></div>
       </div>
       <?php endforeach ?>

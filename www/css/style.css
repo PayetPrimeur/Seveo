@@ -841,3 +841,4 @@ p strong,li strong,.hero-lead strong{font-weight:600;color:var(--fg)}
 
 .intro-grid{grid-template-columns:minmax(0,1fr)}
 .intro-grid .intro-copy{max-width:68ch}
+.seo-paras{display:contents}

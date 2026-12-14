@@ -8,6 +8,14 @@ function site_text_defs(): array
     $rows = [
         ['home.hero_title', 'Accueil', 'Titre de la bannière', 'Trois univers, une même *exigence*.', 'Three worlds, one *standard*.'],
         ['home.hero_lead', 'Accueil', 'Texte de la bannière', "Trois pôles, une seule maison. Des fabricants choisis un à un, des matières qui traversent le temps, et un accompagnement qui ne s'arrête pas à la livraison.", 'Three divisions, one house. Makers chosen one by one, materials built to last, and a partnership that does not end at delivery.'],
+        ['btn.contact', 'Boutons', 'Bouton « Nous contacter » (partout sur le site)', 'Nous contacter', 'Contact us'],
+        ['btn.more', 'Boutons', 'Bouton des cartes produits', 'En savoir plus', 'Learn more'],
+        ['btn.reserve', 'Boutons', 'Bouton de réservation (fiche produit)', 'Réserver', 'Reserve'],
+        ['btn.pole', 'Boutons', 'Bouton des pôles (accueil)', 'Découvrir le pôle', 'Explore'],
+        ['btn.house', 'Boutons', 'Bouton « La maison » (accueil)', 'Découvrir la maison', 'Meet the team'],
+        ['btn.write', 'Boutons', 'Bouton du bandeau de fin : écrire', 'Nous écrire', 'Write to us'],
+        ['btn.call', 'Boutons', 'Bouton du bandeau de fin : appeler', 'Nous appeler', 'Call us'],
+        ['btn.poles', 'Boutons', 'Bouton du bandeau de fin : pôles', 'Découvrir nos pôles', 'Explore our divisions'],
         ['home.end_title', 'Accueil', 'Bandeau de fin : titre', 'D&S Seveo, *à votre écoute*', 'D&S Seveo, *at your service*'],
         ['home.end_text', 'Accueil', 'Bandeau de fin : texte', 'Un projet, une question, un besoin de conseil ? Damien et Sacha vous répondent sous deux jours ouvrés.', 'A project, a question, need some advice? Damien and Sacha will get back to you within two working days.'],
         ['home.intro_eyebrow', 'Accueil', 'Petit titre du bloc de présentation', 'Bienvenue chez Seveo', 'Welcome to Seveo'],
@@ -194,10 +202,36 @@ function text_html(string $s): string
     return preg_replace('/\*([^*\n]+)\*/u', '<em>$1</em>', $h) ?? $h;
 }
 
+function edit_mode(): bool
+{
+    static $m = null;
+    if ($m === null) $m = PHP_SAPI !== 'cli' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && ($_GET['edit'] ?? '') === '1' && is_logged_in();
+    return $m;
+}
+
+function ve_text_attrs(string $slot, string $fr, string $en): array
+{
+    $d = site_text_defs()[$slot] ?? ['label' => $slot, 'max' => 200, 'long' => false];
+    return ['data-slot' => $slot, 'data-raw-fr' => $fr, 'data-raw-en' => $en, 'data-max' => (string)$d['max'], 'data-long' => $d['long'] ? '1' : '0', 'data-label' => $d['label']];
+}
+
 function tx(string $tag, string $slot, array $attrs = []): string
 {
     [$fr, $en] = site_text($slot);
+    if (edit_mode()) $attrs += ve_text_attrs($slot, $fr, $en);
     return tr($tag, text_html($fr), text_html($en), $attrs);
+}
+
+function btn_tr(string $tag, string $key, array $attrs = []): string
+{
+    return tx($tag, 'btn.' . $key, $attrs);
+}
+
+function img_attr(string $slot): string
+{
+    if (!edit_mode()) return '';
+    $d = site_image_slots()[$slot] ?? null;
+    return ' data-img-slot="' . e($slot) . '" data-img-label="' . e($d['label'] ?? $slot) . '"';
 }
 
 function site_text_save(string $slot, string $fr, string $en): void

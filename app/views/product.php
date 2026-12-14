@@ -34,7 +34,7 @@
         <?php endforeach ?>
       </dl>
       <?php endif ?>
-      <a class="btn" href="#reserver" id="reserver-btn"><?= tr('span', 'Réserver', 'Reserve') ?></a>
+      <a class="btn" href="#reserver" id="reserver-btn"><?= btn_tr('span', 'reserve') ?></a>
     </div>
   </div>
 </section>

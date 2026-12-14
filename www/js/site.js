@@ -69,7 +69,8 @@ p.addEventListener("focusin",function(){act(p)});
 p.addEventListener("click",function(e){
 if(window.matchMedia("(min-width:901px)").matches&&!p.classList.contains("is-active")){e.preventDefault();act(p)}})})}
 
-var TXT_OFF=window.matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window);
+var VE=document.documentElement.classList.contains("ve");
+var TXT_OFF=VE||window.matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window);
 if(!TXT_OFF){
 var SKIP=".panel,.pcard,.pgrid,.slides,form,.resa,.nav,header,footer,.dd,.lang,.sheet-info,.sugg,.cfilter,.arch-n,[data-count],#mail,.lead-no";
 var tt=[].slice.call(document.querySelectorAll("main h1,main h2,main h3")).filter(function(el){return !el.closest(SKIP)&&el.textContent.trim().length>1&&!el.querySelector("#mail")});
@@ -104,7 +105,7 @@ setTimeout(function(){tt.forEach(function(el){if(!el.classList.contains("on")){v
 var RV=".pcta,.sec-head,.maison-head>*,.founder,.contact-in>*,.contact-top>*,.contact-box,.cta-in>*,.ci-item,.intro-copy>*,.crea-card,.profile,.iv,.end-in>*,.hist-in>*,.hist-stat,.seo-in>*,.seo-fig,.seo-contact-in>*,.seo-row,.opole,.offer>*,.cfilter,.panel,.qual,.sheet-media,.sheet-info>*,.resa-box,.sugg h2";
 var rv=[].slice.call(document.querySelectorAll(RV)).filter(function(el){if(el.classList.contains("ta")){el.classList.add("in");return false}return true});
 if(rv.length){
-var calm=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+var calm=VE||window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(calm||!("IntersectionObserver" in window)){rv.forEach(function(el){el.classList.add("in")})}
 else{
 var seen=new Map();

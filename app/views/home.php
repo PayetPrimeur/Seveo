@@ -14,7 +14,7 @@
         <?= tr('a', 'Seveo ' . $p['short'][0], 'Seveo ' . $p['short'][1], ['href' => '/' . $slug]) ?>
       <?php endforeach ?>
     </div>
-    <div class="hero-act"><?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta reveal d5', 'href' => '#contact']) ?></div>
+    <div class="hero-act"><?= btn_tr('a', 'contact', ['class' => 'btn btn-cta reveal d5', 'href' => '#contact']) ?></div>
   </div>
 </section>
 
@@ -27,14 +27,14 @@
       <div class="founders">
         <?php foreach (['damien' => ['Damien', 'Portrait de Damien', 'Portrait of Damien'], 'sacha' => ['Sacha', 'Portrait de Sacha', 'Portrait of Sacha']] as $f => [$nm, $altFr, $altEn]): ?>
         <div class="founder">
-          <img src="<?= e(site_image('founder-' . $f)) ?>" alt="<?= $altFr ?>" data-fr-alt="<?= $altFr ?>" data-en-alt="<?= $altEn ?>" width="66" height="66" loading="lazy">
+          <img src="<?= e(site_image('founder-' . $f)) ?>" alt="<?= $altFr ?>" data-fr-alt="<?= $altFr ?>" data-en-alt="<?= $altEn ?>" width="66" height="66" loading="lazy"<?= img_attr('founder-' . $f) ?>>
           <div><div class="name"><?= $nm ?></div><?= tx('div', 'maison.' . $f . '_role', ['class' => 'role']) ?></div>
         </div>
         <?php endforeach ?>
       </div>
       <div class="intro-act">
-        <?= tr('a', 'Nous contacter', 'Contact us', ['class' => 'btn btn-cta', 'href' => '#contact']) ?>
-        <?= tr('a', 'Découvrir la maison', 'Meet the team', ['class' => 'panel-link', 'href' => '/la-maison']) ?>
+        <?= btn_tr('a', 'contact', ['class' => 'btn btn-cta', 'href' => '#contact']) ?>
+        <?= btn_tr('a', 'house', ['class' => 'panel-link', 'href' => '/la-maison']) ?>
       </div>
     </div>
   </div>
@@ -52,7 +52,7 @@
   <div class="panels" data-panels>
     <?php foreach ($poles as $slug => $p): $name = 'Seveo <span>' . $p['short'][0] . '</span>'; $nameEn = 'Seveo <span>' . $p['short'][1] . '</span>'; ?>
     <article class="panel" id="<?= e($slug) ?>" style="--hue:var(<?= e($p['hue']) ?>)">
-      <img class="panel-bg" src="<?= e(home_image('panel', $slug)) ?>" alt="<?= e($p['alt'][0]) ?>" data-fr-alt="<?= e($p['alt'][0]) ?>" data-en-alt="<?= e($p['alt'][1]) ?>" loading="lazy">
+      <img class="panel-bg" src="<?= e(home_image('panel', $slug)) ?>" alt="<?= e($p['alt'][0]) ?>" data-fr-alt="<?= e($p['alt'][0]) ?>" data-en-alt="<?= e($p['alt'][1]) ?>" loading="lazy"<?= img_attr('home-panel-' . $slug) ?>>
       <span class="panel-shade" aria-hidden="true"></span>
       <?= tr('span', $name, $nameEn, ['class' => 'panel-v', 'aria-hidden' => 'true']) ?>
       <div class="panel-in">
@@ -64,7 +64,7 @@
             <?php foreach ($p['tags'] as $t): ?><?= tr('li', $t[0], $t[1]) ?><?php endforeach ?>
           </ul>
           <div class="panel-foot">
-            <?= tr('a', 'Découvrir le pôle', 'Explore', ['class' => 'panel-link', 'href' => '/' . $slug]) ?>
+            <?= btn_tr('a', 'pole', ['class' => 'panel-link', 'href' => '/' . $slug]) ?>
             <?php if ($p['source']): ?><span class="pole-src"><?= e($p['source']) ?></span><?php endif ?>
           </div>
         </div>
@@ -98,9 +98,9 @@
       <?= tx('p', 'home.end_text') ?>
       <div class="end-act">
         <?php $endMail = (string)config('contact_email', ''); $endPhone = (string)config('contact_phone', ''); ?>
-        <?= tr('a', 'Nous écrire', 'Write to us', ['class' => 'btn btn-cta', 'href' => $endMail !== '' ? 'mailto:' . $endMail : '/contact']) ?>
-        <?php if ($endPhone !== ''): ?><?= tr('a', 'Nous appeler', 'Call us', ['class' => 'panel-link', 'href' => 'tel:' . preg_replace('/[^\d+]/', '', $endPhone)]) ?>
-        <?php else: ?><?= tr('a', 'Découvrir nos pôles', 'Explore our divisions', ['class' => 'panel-link', 'href' => '#poles']) ?><?php endif ?>
+        <?= btn_tr('a', 'write', ['class' => 'btn btn-cta', 'href' => $endMail !== '' ? 'mailto:' . $endMail : '/contact']) ?>
+        <?php if ($endPhone !== ''): ?><?= btn_tr('a', 'call', ['class' => 'panel-link', 'href' => 'tel:' . preg_replace('/[^\d+]/', '', $endPhone)]) ?>
+        <?php else: ?><?= btn_tr('a', 'poles', ['class' => 'panel-link', 'href' => '#poles']) ?><?php endif ?>
       </div>
     </div>
     <dl class="end-info">

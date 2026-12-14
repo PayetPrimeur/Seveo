@@ -1,10 +1,11 @@
 <?php
+if (edit_mode() && !headers_sent()) { header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); }
 $title   = $page['title'] ?? config('site_name', 'D&S Seveo');
 $current = $page['current'] ?? '';
 $poles   = poles();
 ?>
 <!doctype html>
-<html lang="fr">
+<html lang="fr"<?= edit_mode() ? ' class="ve"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <script nonce="<?= CSP_NONCE ?>">document.documentElement.classList.add("js")</script>
@@ -29,6 +30,7 @@ $ogimg = $base . ($page['image'] ?? '/assets/hero-grapes.jpg');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+<?php if (edit_mode()): ?><link rel="stylesheet" href="<?= e(asset('css/editor.css')) ?>"><?php endif ?>
 <?php if ($current === 'home'): ?><?= org_jsonld() ?><?php endif ?>
 </head>
 <body>
@@ -87,5 +89,6 @@ $ogimg = $base . ($page['image'] ?? '/assets/hero-grapes.jpg');
   </div>
 </footer>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
+<?php if (edit_mode()): ?><script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/editor.js')) ?>" data-csrf="<?= e(csrf_token()) ?>"></script><?php endif ?>
 </body>
 </html>

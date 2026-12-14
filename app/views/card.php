@@ -8,6 +8,6 @@
     <h3><a href="<?= e($url) ?>"><?= trdb('span', $it['title'], $it['title_en'] ?? '') ?></a></h3>
     <?php if ($it['summary'] !== ''): ?><?= trdb('p', $it['summary'], $it['summary_en'] ?? '', ['class' => 'pcard-sum']) ?><?php endif ?>
     <?php if ($it['price'] !== null): ?><span class="pcard-price"><?= e(price_fmt($it['price'])) ?></span><?php endif ?>
-    <div class="pole-foot"><a class="btn" href="<?= e($url) ?>"><?= tr('span', 'En savoir plus', 'Learn more') ?></a></div>
+    <div class="pole-foot"><a class="btn" href="<?= e($url) ?>"><?= btn_tr('span', 'more') ?></a></div>
   </div>
 </article>

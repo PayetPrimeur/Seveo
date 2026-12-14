@@ -193,3 +193,13 @@ En local la base est par défaut un simple fichier (SQLite). Pour tester avec My
 
 - Sous le formulaire de contact, un bandeau reprend le logo, un titre et un texte (modifiables dans « Contenu » > Accueil), les boutons « Nous écrire » et « Nous appeler », et les coordonnées : adresse, e-mail, téléphone.
 - L'adresse vient du bloc `legal` de `app/config.php` ; l'e-mail et le téléphone de `contact_email` et `contact_phone`. Sans téléphone, la ligne et le bouton « Nous appeler » disparaissent.
+
+## Contenu du site : modification en direct
+
+- Dans l'administration, « Contenu du site » (`/admin/editeur.php`) affiche le vrai site. Le client clique sur un texte, un bouton ou une photo, modifie, et le changement est enregistré tout de suite sur le site en ligne.
+- Une barre en haut permet de changer de page (accueil, La maison, les pôles, les pages de référencement) et de voir le rendu sur ordinateur ou sur mobile.
+- Texte : une fenêtre propose le français et l'anglais, avec les boutons G (gras) et Doré. Les limites de caractères sont les mêmes qu'avant. Pages de référencement : un clic sur le texte ouvre le texte complet (800 à 1 600 caractères).
+- Photo : un bouton « Photo » apparaît sur chaque photo modifiable (pôles, accueil, portraits, pages de référencement) ; on peut aussi remettre la photo d'origine.
+- Boutons : seul le texte se change, jamais la destination. Un même libellé sert partout (par exemple « Nous contacter » change dans toutes les bannières). Les boutons d'envoi des formulaires, le menu, le pied de page et les mentions légales ne sont pas modifiables.
+- Les produits, le logo, la vidéo d'accueil, les coordonnées et les réseaux restent dans leurs pages d'administration (« Produits », « Logo et vidéo », etc.).
+- Technique : le mode édition est le site avec `?edit=1`, réservé à un administrateur connecté. Le fichier `www/js/editor.js` gère les clics, `app/admin/edit_save.php` enregistre (vérifications de session, de longueur et de format).
